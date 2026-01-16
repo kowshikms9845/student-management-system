@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between">
+        <h3>Student Details</h3>
+        <div>
+            <a href="/add" class="btn btn-success">Add New</a>
+            <a href="/logout" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-striped table-hover mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th><th>Name</th><th>Roll</th><th>Class</th>
+                <th>Section</th><th>Branch</th><th>Address</th>
+                <th>Phone</th><th>Talent</th><th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.roll }}</td>
+                <td>{{ s.classroom }}</td>
+                <td>{{ s.section }}</td>
+                <td>{{ s.branch }}</td>
+                <td>{{ s.address }}</td>
+                <td>{{ s.phone }}</td>
+                <td>{{ s.talent }}</td>
+                <td>
+                    <a href="/edit/{{ s.id }}" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="/delete/{{ s.id }}" class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete student?')">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
